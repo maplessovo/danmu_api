@@ -333,20 +333,20 @@ test('auto match mapping table', async t => {
     });
 
     await t.test('maps source S00 specials and records season 0 preferences', async () => {
-      const originalSearch = TencentSource.prototype.search;
-      const originalHandleAnimes = TencentSource.prototype.handleAnimes;
-      const originalGetComments = TencentSource.prototype.getComments;
+      const originalSearch = tencentSource.search;
+      const originalHandleAnimes = tencentSource.handleAnimes;
+      const originalGetComments = tencentSource.getComments;
       const originalOrder = Globals.envs.sourceOrderArr;
       const originalAiValid = Globals.aiValid;
       const clientIp = 's00-mapping-ip';
 
-      TencentSource.prototype.search = async keyword => [{ keyword }];
-      TencentSource.prototype.handleAnimes = async (_source, title, results, details) => {
+      tencentSource.search = async keyword => [{ keyword }];
+      tencentSource.handleAnimes = async (_source, title, results, details) => {
         const anime = createFavoriteAnime(title, 14, 935000);
         results.push(anime);
         details.set(String(anime.animeId), anime);
       };
-      TencentSource.prototype.getComments = async () => [{ p: '1,1,16777215', m: 's00-test' }];
+      tencentSource.getComments = async () => [{ p: '1,1,16777215', m: 's00-test' }];
 
       try {
         resetFavoriteState({
@@ -381,9 +381,9 @@ test('auto match mapping table', async t => {
         assert.equal(hasSeasonSpecificPreference('灵笼', 0), true);
         assert.match(Globals.lastSelectMap.get('灵笼').offsets['0'], /^2:/);
       } finally {
-        TencentSource.prototype.search = originalSearch;
-        TencentSource.prototype.handleAnimes = originalHandleAnimes;
-        TencentSource.prototype.getComments = originalGetComments;
+        tencentSource.search = originalSearch;
+        tencentSource.handleAnimes = originalHandleAnimes;
+        tencentSource.getComments = originalGetComments;
         Globals.envs.sourceOrderArr = originalOrder;
         Globals.aiValid = originalAiValid;
         Globals.lastSelectMap = new Map();
