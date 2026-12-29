@@ -30,6 +30,7 @@ env:
 
 jobs:
   build-and-upload:
+    if: github.repository == 'huangxd-/danmu_api'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
